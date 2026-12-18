@@ -1,0 +1,163 @@
+.page {
+  --auth-page: #f4f7f4;
+  --auth-surface: #ffffff;
+  --auth-ink: #19231c;
+  --auth-muted: #617067;
+  --auth-brand: #477753;
+
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--auth-page);
+  color: var(--auth-ink);
+}
+
+.panel {
+  display: flex;
+  width: min(100%, 440px);
+  flex-direction: column;
+  gap: 28px;
+  padding: 36px;
+  border: 1px solid color-mix(in srgb, var(--auth-ink) 12%, transparent);
+  border-radius: 18px;
+  background: var(--auth-surface);
+  box-shadow: 0 18px 52px color-mix(in srgb, var(--auth-ink) 8%, transparent);
+}
+
+.wordmark {
+  width: fit-content;
+  color: var(--auth-brand);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: clamp(26px, 6vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--auth-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--auth-ink) 20%, transparent);
+  border-radius: 8px;
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  font: inherit;
+}
+
+.input:focus-visible,
+.submit:focus-visible,
+.textLink:focus-visible,
+.wordmark:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--auth-brand) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.submit {
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--auth-brand);
+  color: var(--auth-surface);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  transition: opacity 140ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.notice {
+  margin: 0;
+  color: var(--auth-brand);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  margin: 0;
+  color: var(--auth-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.footer {
+  color: var(--auth-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.textLink {
+  color: var(--auth-brand);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.accountEmail {
+  overflow-wrap: anywhere;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--auth-ink) 12%, transparent);
+  border-radius: 8px;
+  color: var(--auth-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 16px;
+  }
+
+  .panel {
+    gap: 24px;
+    padding: 26px 22px;
+  }
+}
