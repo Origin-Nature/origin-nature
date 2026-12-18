@@ -1,4 +1,5 @@
 import { initPlasmicLoader } from "@plasmicapp/loader-nextjs";
+import { SupabaseMagicLinkForm } from "@/components/auth/SupabaseMagicLinkForm";
 
 export const PLASMIC = initPlasmicLoader({
   projects: [
@@ -22,4 +23,38 @@ export const PLASMIC = initPlasmicLoader({
 // http://localhost:3000/plasmic-host).  See
 // https://docs.plasmic.app/learn/app-hosting/#set-a-plasmic-project-to-use-your-app-host
 
-// PLASMIC.registerComponent(...);
+PLASMIC.registerComponent(SupabaseMagicLinkForm, {
+  name: "SupabaseMagicLinkForm",
+  displayName: "Supabase Magic Link Form",
+  description: "Email-only sign-in and account creation using Supabase magic links.",
+  section: "Authentication",
+  styleSections: true,
+  props: {
+    emailLabel: {
+      type: "string",
+      defaultValue: "Email address",
+      displayName: "Email label",
+    },
+    inputPlaceholder: {
+      type: "string",
+      defaultValue: "you@example.com",
+      displayName: "Email placeholder",
+    },
+    buttonLabel: {
+      type: "string",
+      defaultValue: "Send sign-in link",
+      displayName: "Button label",
+    },
+    sentMessage: {
+      type: "string",
+      defaultValue:
+        "If this email can be used, we’ll send a secure sign-in link. Open it to continue.",
+      displayName: "Confirmation message",
+    },
+    retryLabel: {
+      type: "string",
+      defaultValue: "Use a different email",
+      displayName: "Try again label",
+    },
+  },
+});
